@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import random
 
 df = pd.read_csv("data.csv")
 
@@ -24,8 +25,12 @@ def gradient(w_now, b_now, data, rate):
         y = data.iloc[i].exam_score
 
       
-        w_gradient += -(2 / n) * x * (y - (w_now * x + b_now))
-        b_gradient += -(2 / n) * (y - (w_now * x + b_now))
+        w_gradient +=  x * (y - (w_now * x + b_now))
+        b_gradient +=  (y - (w_now * x + b_now))
+
+    
+    w_gradient  = (w_gradient * -2)/n  
+    b_gradient  = (b_gradient * -2)/n
 
     w_new = w_now - (rate * w_gradient)
     b_new = b_now - (rate * b_gradient)
@@ -36,9 +41,10 @@ def gradient(w_now, b_now, data, rate):
 
 
 epoch = 1000
-w = 0
-b = 0
+w = random.randint(1,8)
+b = random.randint(1,8)
 learning_rate = 0.01
+print(f"Inital Cost (MSE): {CostFunction(w, b, df):.4f}")
 
 for i in range(epoch):
     w, b = gradient(w, b, df, learning_rate)
@@ -46,6 +52,7 @@ for i in range(epoch):
 print(f"Final w: {w:.4f}, Final b: {b:.4f}")
 print(f"Final Cost (MSE): {CostFunction(w, b, df):.4f}")
 
+# Plot the data and the best-fit line
 plt.scatter(df.study_hours, df.exam_score, label="Data")
 plt.plot(
     df.study_hours,
